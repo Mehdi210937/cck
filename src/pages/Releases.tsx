@@ -9,6 +9,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ReleaseArtwork } from "@/components/ReleaseArtwork";
 
+const spotifyEmbedUrl = (url: string) => {
+  const match = url.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(album|track|playlist|episode|show)\/([A-Za-z0-9]+)/);
+  return match ? `https://open.spotify.com/embed/${match[1]}/${match[2]}` : null;
+};
+
+const soundcloudEmbedUrl = (url: string) => `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}`;
+
 const Releases = () => {
   const [searchParams] = useSearchParams();
   const [openDialogId, setOpenDialogId] = useState<string | null>(null);
@@ -26,7 +33,10 @@ const Releases = () => {
 
       <main className="container mx-auto px-4 py-8 mb-24">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[2px]">
-          {releases.map((release) => (
+          {releases.map((release) => {
+            const spotifyPlayer = release.spotify_url ? spotifyEmbedUrl(release.spotify_url) : null;
+            const soundcloudPlayer = release.soundcloud_url ? soundcloudEmbedUrl(release.soundcloud_url) : null;
+            return (
             <Dialog
               key={release.id}
               open={openDialogId === release.id}
@@ -52,7 +62,7 @@ const Releases = () => {
                 </div>
               </Card>
 
-              <DialogContent className="max-w-2xl bg-card border-border/50">
+              <DialogContent className="max-w-2xl bg-card border-border/50 max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle className="text-3xl font-serif">{release.title}</DialogTitle>
                   <DialogDescription className="text-sm tracking-wide text-muted-foreground">
@@ -69,14 +79,14 @@ const Releases = () => {
                      {release.description && <p className="text-sm text-foreground/80 leading-relaxed">
                       {release.description}
                      </p>}
-                    {release.soundcloud_url && (
+                    {!soundcloudPlayer && release.soundcloud_url && (
                       <Button variant="outline" className="w-full text-[10px] tracking-[0.15em] uppercase border-border/50 hover:border-accent hover:text-accent" asChild>
                         <a href={release.soundcloud_url} target="_blank" rel="noopener noreferrer">
                           SoundCloud
                         </a>
                       </Button>
                     )}
-                    {release.spotify_url && (
+                    {!spotifyPlayer && release.spotify_url && (
                       <Button variant="outline" className="w-full text-[10px] tracking-[0.15em] uppercase border-border/50 hover:border-accent hover:text-accent" asChild>
                         <a href={release.spotify_url} target="_blank" rel="noopener noreferrer">
                           Spotify
@@ -99,9 +109,37 @@ const Releases = () => {
                     )}
                   </div>
                 </div>
+                {(spotifyPlayer || soundcloudPlayer) && (
+                  <div className="space-y-4">
+                    {spotifyPlayer && (
+                      <iframe
+                        title={`Écouter ${release.title} sur Spotify`}
+                        src={spotifyPlayer}
+                        width="100%"
+                        height="152"
+                        frameBorder="0"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy"
+                      />
+                    )}
+                    {soundcloudPlayer && (
+                      <iframe
+                        title={`Écouter ${release.artist_name} sur SoundCloud`}
+                        src={soundcloudPlayer}
+                        width="100%"
+                        height="166"
+                        scrolling="no"
+                        frameBorder="no"
+                        allow="autoplay"
+                        loading="lazy"
+                      />
+                    )}
+                  </div>
+                )}
               </DialogContent>
             </Dialog>
-          ))}
+            );
+          })}
         </div>
       </main>
 

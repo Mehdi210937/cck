@@ -35,6 +35,7 @@ export const artists: Artist[] = [
     name: "Don Baader",
     photo_url: donBaaderPortrait.url,
     bio: "Membre actif du CCK",
+    soundcloud_embed_url: "https://w.soundcloud.com/player/?url=https://soundcloud.com/donbaader",
     other_url: "https://quopee.lovable.app",
     distrokid_url: "https://distrokid.com/hyperfollow/donbaader/21-story"
   },

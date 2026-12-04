@@ -13,14 +13,14 @@ describe("release announcements", () => {
     expect(release?.artist_name).toBe("meurs un autre jour");
     expect(artists.find((artist) => artist.id === release?.artist_id)?.name).toBe("meurs un autre jour");
   });
-  test("Don Baader's supplied release is 21 Story with its DistroKid link", () => {
+  test("Don Baader's supplied release is 21 Story with its listening links", () => {
     const release = releases.find((item) => item.artist_id === "3");
     expect(release?.title).toBe("21 Story");
     expect(release?.release_date).toBe("4 Dec 2026");
     expect(release?.coming_soon).toBeUndefined();
     expect(release?.distrokid_url).toBe("https://distrokid.com/hyperfollow/donbaader/21-story");
-    expect(release?.spotify_url).toBeUndefined();
-    expect(artists.find((artist) => artist.id === "3")?.spotify_url).toBeUndefined();
+    expect(release?.spotify_url).toBe("https://open.spotify.com/intl-fr/album/26m8yhGkm3czyw2TKspqDa");
+    expect(release?.soundcloud_url).toBe("https://soundcloud.com/donbaader");
   });
   test("Pablo Hassan's player uses his current SoundCloud account", () => {
     expect(artists.find((artist) => artist.name === "Pablo Hassan")?.soundcloud_embed_url).toBe("https://w.soundcloud.com/player/?url=https://soundcloud.com/pablohassan");
@@ -37,6 +37,10 @@ describe("Don Baader profile", () => {
     const artist = artists.find((item) => item.id === "3");
     expect(artist?.distrokid_url).toBe("https://distrokid.com/hyperfollow/donbaader/21-story");
     expect(artist?.other_url).toBe("https://quopee.lovable.app");
+  });
+  test("his profile plays his supplied SoundCloud account", () => {
+    const artist = artists.find((item) => item.id === "3");
+    expect(artist?.soundcloud_embed_url).toBe("https://w.soundcloud.com/player/?url=https://soundcloud.com/donbaader");
   });
 });
 

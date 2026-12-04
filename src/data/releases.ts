@@ -54,6 +54,8 @@ export const releases: Release[] = sortReleasesByNewest([
     artist_name: "Don Baader",
     image_url: donBaaderCover.url,
     release_date: "4 Dec 2026",
+    spotify_url: "https://open.spotify.com/intl-fr/album/26m8yhGkm3czyw2TKspqDa",
+    soundcloud_url: "https://soundcloud.com/donbaader",
     distrokid_url: "https://distrokid.com/hyperfollow/donbaader/21-story"
   },
   {
