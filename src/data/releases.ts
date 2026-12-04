@@ -1,5 +1,6 @@
 import pabloCover from "@/assets/pablo-hassan-ghettoshit-vol-1.jpg.asset.json";
 import echappeeCover from "@/assets/meurs-un-autre-jour-echappee.jpg.asset.json";
+import donBaaderCover from "@/assets/don-baader-21-story.jpg.asset.json";
 
 export interface Release {
   id: string;
@@ -13,6 +14,7 @@ export interface Release {
   spotify_url?: string;
   bandcamp_url?: string;
   soundcloud_url?: string;
+  distrokid_url?: string;
 }
 
 export const sortReleasesByNewest = (items: Release[]): Release[] =>
@@ -46,11 +48,13 @@ export const releases: Release[] = sortReleasesByNewest([
     spotify_url: "https://open.spotify.com/album/0HqekYUh8fVR9P7mfl4WS2"
   },
   {
-    id: "don-badder-ep",
-    title: "EP",
+    id: "don-baader-21-story",
+    title: "21 Story",
     artist_id: "3",
     artist_name: "Don Baader",
-    coming_soon: true
+    image_url: donBaaderCover.url,
+    release_date: "4 Dec 2026",
+    distrokid_url: "https://distrokid.com/hyperfollow/donbaader/21-story"
   },
   {
     id: "4",

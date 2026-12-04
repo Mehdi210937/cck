@@ -13,10 +13,12 @@ describe("release announcements", () => {
     expect(release?.artist_name).toBe("meurs un autre jour");
     expect(artists.find((artist) => artist.id === release?.artist_id)?.name).toBe("meurs un autre jour");
   });
-  test("Don Baader's EP remains upcoming with no invented date or listening link", () => {
+  test("Don Baader's supplied release is 21 Story with its DistroKid link", () => {
     const release = releases.find((item) => item.artist_id === "3");
-    expect(release?.coming_soon).toBe(true);
-    expect(release?.release_date).toBeUndefined();
+    expect(release?.title).toBe("21 Story");
+    expect(release?.release_date).toBe("4 Dec 2026");
+    expect(release?.coming_soon).toBeUndefined();
+    expect(release?.distrokid_url).toBe("https://distrokid.com/hyperfollow/donbaader/21-story");
     expect(release?.spotify_url).toBeUndefined();
     expect(artists.find((artist) => artist.id === "3")?.spotify_url).toBeUndefined();
   });
@@ -42,14 +44,17 @@ describe("release chronology", () => {
   test("dated releases sort newest first, irrespective of catalogue input order", () => {
     const sorted = sortReleasesByNewest([...releases].reverse());
     expect(sorted.map((release) => release.id)).toEqual([
+      "don-baader-21-story",
       "meurs-un-autre-jour-echappee",
       "pablo-hassan-ghettoshit-vol-1",
       "4",
-      "don-badder-ep",
     ]);
   });
   test("undated announcements appear after dated releases", () => {
-    expect(releases.at(-1)?.artist_id).toBe("3");
-    expect(releases.at(-1)?.coming_soon).toBe(true);
+    const sorted = sortReleasesByNewest([
+      { id: "undated", title: "Announcement", artist_id: "3", artist_name: "Don Baader", coming_soon: true },
+      { id: "dated", title: "Dated", artist_id: "3", artist_name: "Don Baader", release_date: "4 Dec 2026" },
+    ]);
+    expect(sorted.map((release) => release.id)).toEqual(["dated", "undated"]);
   });
 });

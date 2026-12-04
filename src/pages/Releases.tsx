@@ -90,6 +90,13 @@ const Releases = () => {
                         </a>
                       </Button>
                     )}
+                    {release.distrokid_url && (
+                      <Button variant="outline" className="w-full text-[10px] tracking-[0.15em] uppercase border-border/50 hover:border-accent hover:text-accent" asChild>
+                        <a href={release.distrokid_url} target="_blank" rel="noopener noreferrer">
+                          DistroKid
+                        </a>
+                      </Button>
+                    )}
                   </div>
                 </div>
               </DialogContent>
