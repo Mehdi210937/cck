@@ -25,6 +25,19 @@ describe("release announcements", () => {
   });
 });
 
+describe("Don Baader profile", () => {
+  test("his bio is the crew membership line, with no Quopee wording", () => {
+    const artist = artists.find((item) => item.id === "3");
+    expect(artist?.bio).toBe("Membre actif du CCK");
+    expect(artist?.bio?.toLowerCase()).not.toContain("quopee");
+  });
+  test("his profile carries the DistroKid and Quopee links", () => {
+    const artist = artists.find((item) => item.id === "3");
+    expect(artist?.distrokid_url).toBe("https://distrokid.com/hyperfollow/donbaader/21-story");
+    expect(artist?.other_url).toBe("https://quopee.lovable.app");
+  });
+});
+
 describe("release chronology", () => {
   test("dated releases sort newest first, irrespective of catalogue input order", () => {
     const sorted = sortReleasesByNewest([...releases].reverse());

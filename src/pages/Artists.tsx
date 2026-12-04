@@ -67,6 +67,12 @@ const Artists = () => {
                               <ExternalLink className="w-3 h-3" />
                             </a>
                           )}
+                          {artist.distrokid_url && (
+                            <a href={artist.distrokid_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-foreground/70 hover:text-accent transition-colors duration-300 link-reveal">
+                              <span>DistroKid</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
                         </div>
                       </div>
 
@@ -76,11 +82,9 @@ const Artists = () => {
                     </div>
 
                     <div className="space-y-4">
-                      {artist.soundcloud_embed_url ? (
+                      {artist.soundcloud_embed_url && (
                         <iframe width="100%" height="200" scrolling="no" frameBorder="no" allow="autoplay" src={artist.soundcloud_embed_url} />
-                      ) : artist.other_url ? (
-                        <p className="text-sm text-muted-foreground italic font-serif">En parution hebdo</p>
-                      ) : null}
+                      )}
 
                       {artist.spotify_url && (
                         <iframe
@@ -139,14 +143,18 @@ const Artists = () => {
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
+                      {artist.distrokid_url && (
+                        <a href={artist.distrokid_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-foreground/70 hover:text-accent transition-colors duration-300">
+                          <span>DistroKid</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
                     </div>
 
                     <div className="space-y-4">
-                      {artist.soundcloud_embed_url ? (
+                      {artist.soundcloud_embed_url && (
                         <iframe width="100%" height="200" scrolling="no" frameBorder="no" allow="autoplay" src={artist.soundcloud_embed_url} />
-                      ) : artist.other_url ? (
-                        <p className="text-sm text-muted-foreground italic font-serif">Quopee en parution</p>
-                      ) : null}
+                      )}
 
                       {artist.spotify_url && (
                         <iframe

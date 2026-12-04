@@ -8,6 +8,7 @@ export interface Artist {
   spotify_url?: string;
   soundcloud_embed_url?: string;
   other_url?: string;
+  distrokid_url?: string;
 }
 
 export const artists: Artist[] = [
@@ -31,7 +32,9 @@ export const artists: Artist[] = [
     id: "3",
     name: "Don Baader",
     photo_url: "/images/don-badder.png",
-    other_url: "https://quopee.lovable.app"
+    bio: "Membre actif du CCK",
+    other_url: "https://quopee.lovable.app",
+    distrokid_url: "https://distrokid.com/hyperfollow/donbaader/21-story"
   },
   {
     id: "4",
