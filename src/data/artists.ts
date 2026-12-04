@@ -1,3 +1,5 @@
+import donBaaderPortrait from "@/assets/don-baader-portrait.jpg.asset.json";
+
 export interface Artist {
   id: string;
   name: string;
@@ -31,7 +33,7 @@ export const artists: Artist[] = [
   {
     id: "3",
     name: "Don Baader",
-    photo_url: "/images/don-badder.png",
+    photo_url: donBaaderPortrait.url,
     bio: "Membre actif du CCK",
     other_url: "https://quopee.lovable.app",
     distrokid_url: "https://distrokid.com/hyperfollow/donbaader/21-story"
