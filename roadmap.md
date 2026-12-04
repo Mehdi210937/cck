@@ -6,5 +6,5 @@
 - [x] Rename Don Baader throughout the site and remove his biography and EP description; keep Spotify links pending for him.
 - [x] Remove Reco from navigation, routing, and sitemap.
 - [x] Sort releases newest first with undated announcements last, and verify the updated pages.
-- [ ] Publish Don Baader's "21 Story" in Releases with its cover, date and DistroKid link.
-- [ ] Replace Don Baader's profile picture everywhere with the newly supplied photo.
+- [x] Publish Don Baader's "21 Story" in Releases with its cover, date and DistroKid link.
+- [x] Replace Don Baader's profile picture everywhere with the newly supplied photo.
