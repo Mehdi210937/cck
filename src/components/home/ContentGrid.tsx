@@ -13,7 +13,7 @@ export const DesktopGrid = () => {
       {/* Row 1 : YouTube (2 cols) + Release (1 col) */}
       <div className="grid grid-cols-3 gap-[2px] h-[500px]">
         <div className="col-span-2 h-full overflow-hidden img-zoom">
-          <YouTubeItem videoId="tOcCIcOuul8" />
+          <YouTubeItem videoId="Jt6LB7nj51w" />
         </div>
         <div className="col-span-1 h-full overflow-hidden img-zoom">
           <ReleaseItem release={mainRelease} scaleClass="" />
@@ -96,7 +96,7 @@ export const MobileGrid = () => {
 
       {/* YouTube full width */}
       <div className="h-[250px] overflow-hidden">
-        <YouTubeItem videoId="tOcCIcOuul8" />
+        <YouTubeItem videoId="Jt6LB7nj51w" />
       </div>
 
       {/* Release */}

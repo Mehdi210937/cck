@@ -8,3 +8,5 @@
 - [x] Sort releases newest first with undated announcements last, and verify the updated pages.
 - [x] Publish Don Baader's "21 Story" in Releases with its cover, date and DistroKid link.
 - [x] Replace Don Baader's profile picture everywhere with the newly supplied photo.
+- [x] Add the supplied Spotify and SoundCloud players to Don Baader's release and profile.
+- [ ] Replace Résidence De La Gare's first clip with the supplied YouTube video and archive the old one.
