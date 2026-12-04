@@ -5,6 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { releases } from "@/data/releases";
+import { DonBaaderProfile } from "@/components/DonBaaderProfile";
 
 const Artists = () => {
   return (
@@ -27,6 +28,7 @@ const Artists = () => {
               </AccordionTrigger>
               <AccordionContent>
                 <div className="py-6">
+                  {artist.id === "3" ? <DonBaaderProfile artist={artist} /> : <>
                   {/* Desktop */}
                   <div className="hidden lg:grid lg:grid-cols-2 gap-8">
                     <div className="flex gap-8">
@@ -178,6 +180,7 @@ const Artists = () => {
                       </Link>
                     ))}
                   </div>
+                  </>}
                 </div>
               </AccordionContent>
             </AccordionItem>
