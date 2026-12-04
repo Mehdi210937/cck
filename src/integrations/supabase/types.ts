@@ -25,6 +25,7 @@ export type Database = {
           spotify_url: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -56,6 +57,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           content: string
@@ -83,6 +85,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           content: string
@@ -111,6 +114,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           audio_url: string
           created_at?: string | null
@@ -142,6 +146,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           artist?: string | null
           created_at?: string | null
@@ -171,6 +176,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -195,6 +201,7 @@ export type Database = {
           updated_at: string | null
           video_url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description: string
@@ -225,6 +232,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           artist?: string | null
           created_at?: string | null
